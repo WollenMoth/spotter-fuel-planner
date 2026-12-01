@@ -42,4 +42,7 @@ route = require_GET(RouteView.as_view())
 
 @require_GET
 def route_map(request):
-    return render(request, "planner/map.html")
+    response = render(request, "planner/map.html")
+    # OSM requires a Referer on tile requests. Send only the planner's origin.
+    response.headers["Referrer-Policy"] = "strict-origin"
+    return response

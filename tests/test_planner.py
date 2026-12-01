@@ -149,7 +149,9 @@ class ApiTests(TestCase):
             (d["fuel_used_gallons"], d["remaining_gallons"], d["fuel_stops"]),
             (12.5, 37.5, []),
         )
-        self.assertEqual(self.client.get(d["map_url"]).status_code, 200)
+        map_page = self.client.get(d["map_url"])
+        self.assertEqual(map_page.status_code, 200)
+        self.assertEqual(map_page.headers["Referrer-Policy"], "strict-origin")
         self.assertEqual(self.client.get("/api/route", query).json(), d)
         drive.assert_called_once()
 
