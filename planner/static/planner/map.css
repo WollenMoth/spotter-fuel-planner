@@ -1,0 +1,47 @@
+:root { color-scheme: light; font-family: "Inter", system-ui, sans-serif; color: #20352d; background: #fafbf7; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #14382e; color: #f3f8ed; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 60px; }
+header > span { color: #c3d4c8; font-size: .82rem; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.28rem; font-weight: 700; }
+.brand-mark { display: grid; place-items: center; border-radius: 8px; width: 27px; height: 27px; background: #b9df88; color: #14382e; font-weight: 850; font-style: italic; }
+main { display: grid; grid-template-columns: minmax(310px, 365px) 1fr; min-height: calc(100dvh - 60px); }
+aside { padding: 28px; overflow: auto; max-height: calc(100dvh - 60px); border-right: 1px solid #cdd7cb; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.65rem; letter-spacing: -.045em; margin-bottom: 24px; }
+h2 { font-size: 1.1rem; letter-spacing: -.025em; }
+label, summary { font-size: .85rem; font-weight: 650; }
+label { display: block; margin: 12px 0 5px; }
+input { width: 100%; border: 1px solid #abb8ad; border-radius: 6px; background: white; font: inherit; color: inherit; padding: 10px 12px; }
+input:focus-visible, summary:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #68983c; outline-offset: 2px; }
+.hint, details p, #status { color: #53645a; font-size: .79rem; line-height: 1.5; margin-top: 8px; }
+details { margin: 18px 0; }
+summary { cursor: pointer; }
+.plan { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: #255840; color: white; padding: 12px 15px; border-radius: 6px; font: inherit; font-weight: 650; cursor: pointer; }
+.plan:hover { background: #174833; }
+.plan:disabled { opacity: .65; cursor: wait; }
+#status.error { color: #9f381a; }
+#status:empty { display: none; }
+#result { border-top: 1px solid #cad5ca; padding-top: 23px; margin-top: 24px; }
+.section-heading, dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.section-heading a { font-size: .8rem; color: #266044; }
+dl { margin: 12px 0 0; font-size: .89rem; }
+dl div { padding: 7px 0; }
+dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+.total { border-top: 1px solid #dfe4dd; margin-top: 5px; }
+.total dd { font-size: 1.15rem; color: #255840; }
+#stops-heading { margin: 22px 0 8px; }
+#stops { margin: 0; padding-left: 21px; }
+#stops li { padding: 8px 0; font-size: .83rem; }
+#stops li::marker { color: #956008; font-weight: 700; }
+.station-name { border: 0; background: transparent; padding: 0; color: #255840; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.station-detail { color: #53645a; margin-top: 3px; }
+#map { background: #dce4d6; min-height: 440px; }
+.stop-marker { display: grid; place-items: center; background: #f5be54; border: 2px solid #744e09; border-radius: 50%; color: #302106; font: 700 13px/1 system-ui; }
+@media (max-width: 720px) {
+  header { height: 48px; padding: 0 16px; }
+  main { display: flex; flex-direction: column; }
+  #map { order: -1; height: 38dvh; min-height: 230px; }
+  aside { padding: 20px; max-height: none; border: 0; }
+  h1 { margin-bottom: 12px; }
+}

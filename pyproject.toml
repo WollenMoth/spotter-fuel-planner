@@ -1,0 +1,28 @@
+[project]
+name = "spotter-fuel-planner"
+version = "1.0.0"
+description = "Plan US driving routes and fuel purchases from a local price snapshot."
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.1.3,<6.2",
+    "djangorestframework>=3.18.3",
+    "filelock>=3.20,<4",
+    "numpy>=2.0,<3",
+    "psycopg[binary]>=3.2,<4",
+    "shapely>=2.1,<3",
+]
+
+[dependency-groups]
+data = ["pyshp>=3,<4"]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "planner.settings"
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
