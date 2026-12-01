@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!manage.py
+!planner/
+!data/
+!scripts/
+scripts/*
+!scripts/start-app.sh
+**/__pycache__/

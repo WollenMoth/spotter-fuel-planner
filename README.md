@@ -4,7 +4,32 @@ Spotter plans a US drive for a 10 mpg vehicle with a 50-gallon tank. The Django 
 
 ![Chicago to Denver route with recommended fuel stops in Omaha and Elm Creek, Nebraska](docs/route-map.webp)
 
-## Run locally
+## Run with Docker
+
+From a clean checkout, start the app and PostgreSQL with one command.
+The app waits for the database, migrates it and imports the bundled station
+catalog before Gunicorn starts serving requests.
+
+```sh
+git clone https://github.com/WollenMoth/spotter-fuel-planner.git
+cd spotter-fuel-planner
+docker compose up --build --detach --wait
+```
+
+### Postman demo
+
+In Postman, select **Import**, paste this command, then select **Send**.
+
+```sh
+curl 'http://localhost:8000/api/route?start=Chicago%2C%20IL&finish=Denver%2C%20CO'
+```
+
+The response includes stop-by-stop gallons and prices, route geometry and both
+fuel totals. Open the returned `map_url` relative to `http://localhost:8000`
+in a browser to see the interactive map. Run `docker compose down` to stop
+the demo. The named volume retains the catalog.
+
+## Run with uv
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and provide a
 PostgreSQL database. By default the app connects to database `spotter` as
