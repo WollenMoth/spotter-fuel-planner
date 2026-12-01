@@ -61,7 +61,7 @@ def resolve(value, field):
             raise PlanError(
                 "unknown_location",
                 f"Could not locate {field}. Try a US city and state or coordinates.",
-            )
+            ) from None
         return location
     if not (
         math.isfinite(lat) and math.isfinite(lon) and boundary().covers(Point(lon, lat))

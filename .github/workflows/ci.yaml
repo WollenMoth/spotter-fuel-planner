@@ -1,0 +1,40 @@
+name: Spotter checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: spotter
+          POSTGRES_USER: spotter
+          POSTGRES_PASSWORD: spotter
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U spotter -d spotter"
+          --health-interval 3s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: "0.13.10"
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Check all tracked files
+        run: uv run --locked pre-commit run --all-files --show-diff-on-failure
+      - name: Check Django and migration consistency
+        run: |
+          uv run --locked python manage.py check --database default
+          uv run --locked python manage.py makemigrations --check --dry-run
+      - name: Migrate and import the supplied snapshot
+        run: |
+          uv run --locked python manage.py migrate --noinput
+          uv run --locked python manage.py import_stations
+      - name: Run tests against PostgreSQL with OSRM mocked
+        run: uv run --locked pytest -q

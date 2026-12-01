@@ -39,7 +39,7 @@ def purchases(stops, finish, initial_gallons, capacity_miles=RANGE_MILES):
     remaining = min(initial_gallons * MPG, capacity_miles)
     last_mile = 0.0
     result = []
-    for stop, cheaper_mile in zip(stops, next_cheaper):
+    for stop, cheaper_mile in zip(stops, next_cheaper, strict=True):
         remaining -= stop.mile - last_mile
         if remaining < -EPSILON:
             raise coverage_gap()

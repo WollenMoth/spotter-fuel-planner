@@ -67,7 +67,8 @@ class OptimizerTests(SimpleTestCase):
 
             expected = exhaustive_cost(miles, prices, initial)
             stations = [
-                stop(m * 10, p, i) for i, (m, p) in enumerate(zip(miles, prices))
+                stop(m * 10, p, i)
+                for i, (m, p) in enumerate(zip(miles, prices, strict=True))
             ]
             if expected == float("inf"):
                 with self.assertRaises(PlanError):

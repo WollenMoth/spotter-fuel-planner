@@ -1,0 +1,37 @@
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(planner/static/leaflet/|data/fuel-prices\.csv$)
+      - id: end-of-file-fixer
+        exclude: ^(planner/static/leaflet/|data/fuel-prices\.csv$)
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=1024, --enforce-all]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+  - repo: https://github.com/markdownlint/markdownlint
+    rev: v0.18.1
+    hooks:
+      - id: markdownlint_docker
+        entry: markdownlint/markdownlint:0.18.1
+        args: [--style, .markdownlint.rb]
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.13.10
+    hooks:
+      - id: uv-lock
+  - repo: local
+    hooks:
+      - id: pytest
+        name: PostgreSQL test suite
+        entry: uv run --locked pytest -q
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true

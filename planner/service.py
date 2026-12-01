@@ -26,7 +26,10 @@ def verified_plan(start, finish, base, available, initial_gallons):
     route = via_stations(start, finish, chosen)
     for attempt in range(2):
         mileposts = list(accumulate(route.legs))
-        routed = [Candidate(mile, c.station) for c, mile in zip(chosen, mileposts)]
+        routed = [
+            Candidate(mile, c.station)
+            for c, mile in zip(chosen, mileposts[:-1], strict=True)
+        ]
         try:
             return route, purchases(routed, route.miles, initial_gallons)
         except PlanError:
@@ -38,7 +41,10 @@ def verified_plan(start, finish, base, available, initial_gallons):
             corrected = np.interp(
                 [c.mile for c in available], baseline, [0, *mileposts]
             )
-            adjusted = [replace(c, mile=float(m)) for c, m in zip(available, corrected)]
+            adjusted = [
+                replace(c, mile=float(m))
+                for c, m in zip(available, corrected, strict=True)
+            ]
             revised = [
                 p.candidate for p in purchases(adjusted, route.miles, initial_gallons)
             ]
