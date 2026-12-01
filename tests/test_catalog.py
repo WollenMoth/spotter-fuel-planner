@@ -121,3 +121,18 @@ def test_validation_error_contract(client, extra, code, message):
     )
     assert response.status_code == 400
     assert response.json() == {"error": {"code": code, "message": message}}
+
+
+def test_location_errors_precede_fuel_errors_even_with_html_accept(client):
+    response = client.get(
+        "/api/route",
+        {"start": "Chicago, IL", "finish": "Chicago, IL", "initial_gallons": "bad"},
+        HTTP_ACCEPT="text/html",
+    )
+    assert response.status_code == 400
+    assert response.json() == {
+        "error": {
+            "code": "identical_locations",
+            "message": "Choose different start and finish locations.",
+        }
+    }

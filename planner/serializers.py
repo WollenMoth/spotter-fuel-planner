@@ -17,35 +17,34 @@ class LocationField(serializers.Field):
             raise serializers.ValidationError(str(exc), code=exc.code) from exc
 
 
-class FuelAmountField(serializers.Field):
-    def __init__(self, maximum, **kwargs):
-        super().__init__(**kwargs)
-        self.maximum = maximum
-
-    def to_internal_value(self, raw):
-        try:
-            if len(raw) > 20:
-                raise ValueError
-            value = Decimal(raw)
-            if (
-                not value.is_finite()
-                or not 0 <= value <= self.maximum
-                or value.as_tuple().exponent < -8
-            ):
-                raise ValueError
-            return value
-        except (InvalidOperation, ValueError):
-            raise serializers.ValidationError(
-                f"{self.field_name} must be a number from 0 to {self.maximum} with up to eight decimals.",
-                code="invalid_fuel_input",
-            ) from None
+def fuel_amount(raw, field_name, maximum):
+    try:
+        if len(raw) > 20:
+            raise ValueError
+        value = Decimal(raw)
+        if (
+            not value.is_finite()
+            or not 0 <= value <= maximum
+            or value.as_tuple().exponent < -8
+        ):
+            raise ValueError
+        return value
+    except (InvalidOperation, ValueError):
+        raise serializers.ValidationError(
+            f"{field_name} must be a number from 0 to {maximum} with up to eight decimals.",
+            code="invalid_fuel_input",
+        ) from None
 
 
 class RouteQuerySerializer(serializers.Serializer):
     start = LocationField()
     finish = LocationField()
-    initial_gallons = FuelAmountField(50, default=50)
-    initial_price = FuelAmountField(1000, default=None)
+    initial_gallons = serializers.CharField(
+        default="50", allow_blank=True, trim_whitespace=False
+    )
+    initial_price = serializers.CharField(
+        default=None, allow_blank=True, trim_whitespace=False
+    )
 
     def validate(self, attrs):
         if attrs["start"].coords == attrs["finish"].coords:
@@ -53,5 +52,11 @@ class RouteQuerySerializer(serializers.Serializer):
                 "Choose different start and finish locations.",
                 code="identical_locations",
             )
-        attrs["initial_gallons"] = float(attrs["initial_gallons"])
+        attrs["initial_gallons"] = float(
+            fuel_amount(attrs["initial_gallons"], "initial_gallons", 50)
+        )
+        if attrs["initial_price"] is not None:
+            attrs["initial_price"] = fuel_amount(
+                attrs["initial_price"], "initial_price", 1000
+            )
         return attrs
